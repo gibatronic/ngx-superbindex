@@ -6,7 +6,7 @@
         "jasmine": "^7.0.0",
         "make-help": "1.0.2",
         "mustache": "^4.2.0",
-        "puppeteer": "24.35.0",
+        "puppeteer": "26.0.0",
         "rollup": "^4.68.8",
         "sass": "^1.108.2",
         "terser": "^5.51.4"
