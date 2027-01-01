@@ -9,7 +9,6 @@ describe('ngx-superbindex', () => {
     beforeAll(async () => {
         browser = await puppeteer.launch({
             args: [
-                '--allow-file-access-from-files',
                 '--disable-setuid-sandbox',
                 '--no-sandbox',
             ],
@@ -20,7 +19,7 @@ describe('ngx-superbindex', () => {
     })
 
     beforeEach(async () => {
-        const fixture = path.join(__dirname, 'fixture.xml')
+        const fixture = path.join(__dirname, '../public/fixture.html')
         await page.goto(`file://${fixture}`)
     })
 

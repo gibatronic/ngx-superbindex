@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 
+# apply the stylesheet like nginx does, since browsers are dropping XSLT support
+fixture() {
+	xsltproc --nonet --output 'public/fixture.html' 'public/superbindex.xslt' 'tests/fixture.xml'
+}
+
 main() {
-	npx jasmine --config=jasmine.json
+	fixture && npx jasmine --config=jasmine.json
 }
 
 . "$(dirname $0)/run.sh"
