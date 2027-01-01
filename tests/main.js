@@ -1,6 +1,6 @@
 const path = require('path')
 const puppeteer = require('puppeteer')
-const { getActiveElementText, getExpectedList, getResultList } = require('./helper')
+const { getActiveElementText, getExpectedList, getFilteredNames, getResultList } = require('./helper')
 
 let browser = undefined
 let page = undefined
@@ -71,6 +71,35 @@ describe('ngx-superbindex', () => {
             const resultList = await getResultList(page)
             expect(resultList).withContext('after pressing .').toEqual(expectedList)
         })
+
+        it('filters out the other names', async () => {
+            await page.keyboard.press('p');
+            const otherNames = getExpectedList()
+                .map(({ name }) => name)
+                .filter((name) => !name.startsWith('p'))
+            expect(await getFilteredNames(page)).withContext('after pressing p').toEqual(otherNames)
+
+            await page.keyboard.press('Escape');
+            expect(await getFilteredNames(page)).withContext('after pressing escape').toEqual([])
+        })
+
+        it('ignores case', async () => {
+            await page.keyboard.type('SED');
+            const expectedList = getExpectedList()
+            expectedList[3].highlighted = true
+            expect(await getResultList(page)).toEqual(expectedList)
+        })
+
+        for (const modifier of ['Control', 'Meta']) {
+            it(`${modifier} + p`, async () => {
+                await page.keyboard.down(modifier)
+                await page.keyboard.down('p')
+                await page.keyboard.up(modifier)
+                await page.keyboard.up('p')
+                const resultList = await getResultList(page)
+                expect(resultList).toEqual(getExpectedList())
+            })
+        }
     })
 
     describe('name with HTML', () => {
@@ -83,6 +112,15 @@ describe('ngx-superbindex', () => {
 
             const mark = await page.$eval('.asset-mark', (element) => element.textContent)
             expect(mark).withContext('highlighted text').toBe('<')
+        })
+    })
+
+    describe('name with URL characters', () => {
+        it('links to the file', async () => {
+            const { name } = getExpectedList()[7]
+            const href = await page.$eval(`[data-name="${name}"]`, (element) => element.href)
+            const expectedHref = new URL(encodeURIComponent(name), page.url()).href
+            expect(href).toBe(expectedHref)
         })
     })
 

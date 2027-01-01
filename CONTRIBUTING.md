@@ -22,7 +22,7 @@ Bug reports are always welcome!
 .
 ├── client .......... source folder
 │   ├── scripts ..... JS files
-│   ├── styles ...... SCSS files
+│   ├── styles ...... CSS files
 │   └── templates ... XSLT files
 ├── docs ............ README demo files
 ├── public .......... distribution folder

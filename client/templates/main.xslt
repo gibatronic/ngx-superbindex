@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:str="http://exslt.org/strings" exclude-result-prefixes="str">
     <xsl:output method="html" encoding="UTF-8" />
 
     <xsl:param name="color-base00" />
@@ -55,15 +55,15 @@
                 </xsl:if>
             </head>
             <body>
-                <ol aria-label="asset list" is="asset-list" class="asset-list">
+                <ol aria-label="asset list" class="asset-list">
                     <xsl:for-each select="list/*">
-                        <li is="asset-item">
+                        <li>
                             <xsl:attribute name="class">
                                 <xsl:text>asset-item asset-item--</xsl:text>
                                 <xsl:value-of select="name()" />
                             </xsl:attribute>
 
-                            <a is="asset-link">
+                            <a>
                                 <xsl:attribute name="aria-label">
                                     <xsl:value-of select="name()" />
                                     <xsl:text> </xsl:text>
@@ -75,7 +75,7 @@
                                 </xsl:attribute>
 
                                 <xsl:attribute name="href">
-                                    <xsl:value-of select="." />
+                                    <xsl:value-of select="str:encode-uri(., true())" />
                                     <xsl:if test="name() = 'directory'">
                                         <xsl:text>/</xsl:text>
                                     </xsl:if>
