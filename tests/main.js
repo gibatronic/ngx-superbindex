@@ -86,6 +86,15 @@ describe('ngx-superbindex', () => {
         })
     })
 
+    describe('name with URL characters', () => {
+        it('links to the file', async () => {
+            const { name } = getExpectedList()[7]
+            const href = await page.$eval(`[data-name="${name}"]`, (element) => element.href)
+            const expectedHref = new URL(encodeURIComponent(name), page.url()).href
+            expect(href).toBe(expectedHref)
+        })
+    })
+
     describe('tab focus', () => {
         it('p, e, escape', async () => {
             const expectedList = getExpectedList()

@@ -40,6 +40,11 @@ exports.getExpectedList = () => {
         highlighted: false,
         name: '<i>amet</i>',
         type: 'file'
+    }, {
+        // 7
+        highlighted: false,
+        name: 'javascript:0 #1?é 100%25',
+        type: 'file'
     }]
 }
 
