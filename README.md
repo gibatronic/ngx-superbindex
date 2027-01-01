@@ -1,6 +1,9 @@
 # ngx-superbindex
 
-<img align="right" hspace="16" vspace="16" src="https://i.giphy.com/media/zMrfG2vm1JXscCI7Ka/source.gif" width="267" height="572">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.04d16517.svg">
+  <img align="right" alt="Typing filters the directory listing, and enter opens the match" src="docs/demo-light.506b1f61.svg" width="376">
+</picture>
 
 Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.html), but superb!
 
@@ -12,6 +15,8 @@ Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.htm
 * Search as you type
 * Easily override colors through parameters
 * Works in every modern browser and gracefully degrades in Internet Explorer and Safari
+
+<br clear="right">
 
 ## Requirements
 

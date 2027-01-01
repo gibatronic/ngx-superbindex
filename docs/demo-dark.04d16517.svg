@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="376" viewBox="0 0 376 376" role="img" aria-label="Typing filters the directory listing, and enter opens the match">
+    <!-- the light and dark files differ only in these colors; the hash in the file name avoids stale caches, rename on change -->
+    <style>
+        :root {
+            --background: #2D2D2D;
+            --file: #F2F0EC;
+            --directory: #6699CC;
+            --highlight: #CC99CC;
+            --toolbar: #383838;
+            --border: #4A4A4A;
+            --muted: #A8A6A2;
+        }
+    </style>
+    <style>
+        text { font: 16px SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; white-space: pre }
+
+        .window { fill: var(--background); stroke: var(--border) }
+        .toolbar { fill: var(--toolbar) }
+        .line { stroke: var(--border) }
+        .dot { fill: var(--border) }
+        .address { fill: var(--background) }
+        .url { fill: var(--muted); font-size: 13px }
+        .dir { fill: var(--directory) }
+        .file { fill: var(--file) }
+        .mark { fill: var(--highlight) }
+        .key rect { fill: var(--toolbar); stroke: var(--border) }
+        .key path { fill: none; stroke: var(--file); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+        .key text { fill: var(--file); font-size: 14px; text-anchor: middle }
+
+        /* one 12s loop: type "bubc", press esc, type "ngx", press enter */
+        * { animation: 12s linear infinite }
+        .b1 { animation-name: b1 }
+        .b2 { animation-name: b2 }
+        .b3 { animation-name: b3 }
+        .m1 { animation-name: m1 }
+        .m2 { animation-name: m2 }
+        .m3 { animation-name: m3 }
+        .m4 { animation-name: m4 }
+        .n1 { animation-name: n1 }
+        .n2 { animation-name: n2 }
+        .n3 { animation-name: n3 }
+        .c1 { animation-name: c1 }
+        .c2 { animation-name: c2 }
+        .c3 { animation-name: c3 }
+        .c4 { animation-name: c4 }
+        .bubbles-focus { animation-name: bubbles-focus }
+        .ngx-focus { animation-name: ngx-focus }
+        .k1 { animation-name: k1 }
+        .k2 { animation-name: k2 }
+        .k3 { animation-name: k3 }
+        .k4 { animation-name: k4 }
+        .k5 { animation-name: k5 }
+        .k6 { animation-name: k6 }
+        .k7 { animation-name: k7 }
+        .k8 { animation-name: k8 }
+        .k9 { animation-name: k9 }
+        .other { animation-name: other }
+        .bubbles { animation-name: bubbles }
+        .bubcat { animation-name: bubcat }
+        .ngx { animation-name: ngx }
+        .before { animation-name: before }
+        .after { animation-name: after }
+
+        @keyframes b1 { 0%, 9.99% { opacity: 0 } 10%, 23.99% { opacity: 1 } 24%, 100% { opacity: 0 } }
+        @keyframes b2 { 0%, 12.99% { opacity: 0 } 13%, 23.99% { opacity: 1 } 24%, 100% { opacity: 0 } }
+        @keyframes b3 { 0%, 15.99% { opacity: 0 } 16%, 23.99% { opacity: 1 } 24%, 100% { opacity: 0 } }
+        @keyframes m1 { 0%, 9.99% { opacity: 0 } 10%, 37.99% { opacity: 1 } 38%, 100% { opacity: 0 } }
+        @keyframes m2 { 0%, 12.99% { opacity: 0 } 13%, 37.99% { opacity: 1 } 38%, 100% { opacity: 0 } }
+        @keyframes m3 { 0%, 15.99% { opacity: 0 } 16%, 37.99% { opacity: 1 } 38%, 100% { opacity: 0 } }
+        @keyframes m4 { 0%, 23.99% { opacity: 0 } 24%, 37.99% { opacity: 1 } 38%, 100% { opacity: 0 } }
+        @keyframes n1 { 0%, 45.99% { opacity: 0 } 46%, 65.99% { opacity: 1 } 66%, 100% { opacity: 0 } }
+        @keyframes n2 { 0%, 48.99% { opacity: 0 } 49%, 65.99% { opacity: 1 } 66%, 100% { opacity: 0 } }
+        @keyframes n3 { 0%, 51.99% { opacity: 0 } 52%, 65.99% { opacity: 1 } 66%, 100% { opacity: 0 } }
+        @keyframes c1 { 0%, 9.99% { fill: var(--directory) } 10%, 45.99% { fill: var(--highlight) } 46%, 100% { fill: var(--directory) } }
+        @keyframes c2 { 0%, 12.99% { fill: var(--directory) } 13%, 45.99% { fill: var(--highlight) } 46%, 100% { fill: var(--directory) } }
+        @keyframes c3 { 0%, 15.99% { fill: var(--directory) } 16%, 45.99% { fill: var(--highlight) } 46%, 100% { fill: var(--directory) } }
+        @keyframes c4 { 0%, 23.99% { fill: var(--directory) } 24%, 45.99% { fill: var(--highlight) } 46%, 100% { fill: var(--directory) } }
+        @keyframes bubbles-focus { 0%, 9.99% { fill: var(--directory) } 10%, 23.99% { fill: var(--highlight) } 24%, 100% { fill: var(--directory) } }
+        @keyframes ngx-focus { 0%, 45.99% { fill: var(--directory) } 46%, 65.99% { fill: var(--highlight) } 66%, 100% { fill: var(--directory) } }
+        @keyframes k1 { 0%, 9.99% { opacity: 0; transform: translateY(0) } 10% { opacity: 1; transform: translateY(3px) } 11.5%, 32% { opacity: 1; transform: translateY(0) } 33%, 100% { opacity: 0; transform: translateY(0) } }
+        @keyframes k2 { 0%, 12.99% { opacity: 0; transform: translateY(0) } 13% { opacity: 1; transform: translateY(3px) } 14.5%, 32% { opacity: 1; transform: translateY(0) } 33%, 100% { opacity: 0; transform: translateY(0) } }
+        @keyframes k3 { 0%, 15.99% { opacity: 0; transform: translateY(0) } 16% { opacity: 1; transform: translateY(3px) } 17.5%, 32% { opacity: 1; transform: translateY(0) } 33%, 100% { opacity: 0; transform: translateY(0) } }
+        @keyframes k4 { 0%, 23.99% { opacity: 0; transform: translateY(0) } 24% { opacity: 1; transform: translateY(3px) } 25.5%, 32% { opacity: 1; transform: translateY(0) } 33%, 100% { opacity: 0; transform: translateY(0) } }
+        @keyframes k5 { 0%, 37.99% { opacity: 0; transform: translateY(0) } 38% { opacity: 1; transform: translateY(3px) } 39.5%, 43% { opacity: 1; transform: translateY(0) } 44%, 100% { opacity: 0; transform: translateY(0) } }
+        @keyframes k6 { 0%, 45.99% { opacity: 0; transform: translateY(0) } 46% { opacity: 1; transform: translateY(3px) } 47.5%, 69% { opacity: 1; transform: translateY(0) } 70%, 100% { opacity: 0; transform: translateY(0) } }
+        @keyframes k7 { 0%, 48.99% { opacity: 0; transform: translateY(0) } 49% { opacity: 1; transform: translateY(3px) } 50.5%, 69% { opacity: 1; transform: translateY(0) } 70%, 100% { opacity: 0; transform: translateY(0) } }
+        @keyframes k8 { 0%, 51.99% { opacity: 0; transform: translateY(0) } 52% { opacity: 1; transform: translateY(3px) } 53.5%, 69% { opacity: 1; transform: translateY(0) } 70%, 100% { opacity: 0; transform: translateY(0) } }
+        @keyframes k9 { 0%, 63.99% { opacity: 0; transform: translateY(0) } 64% { opacity: 1; transform: translateY(3px) } 65.5%, 69% { opacity: 1; transform: translateY(0) } 70%, 100% { opacity: 0; transform: translateY(0) } }
+        @keyframes other { 0%, 10% { opacity: 1 } 10.8%, 38% { opacity: 0.4 } 38.8%, 46% { opacity: 1 } 46.8%, 66% { opacity: 0.4 } 66.8%, 100% { opacity: 1 } }
+        @keyframes bubbles { 0%, 24% { opacity: 1 } 24.8%, 38% { opacity: 0.4 } 38.8%, 46% { opacity: 1 } 46.8%, 66% { opacity: 0.4 } 66.8%, 100% { opacity: 1 } }
+        @keyframes bubcat { 0%, 46% { opacity: 1 } 46.8%, 66% { opacity: 0.4 } 66.8%, 100% { opacity: 1 } }
+        @keyframes ngx { 0%, 10% { opacity: 1 } 10.8%, 38% { opacity: 0.4 } 38.8%, 100% { opacity: 1 } }
+        @keyframes before { 0%, 65.99% { opacity: 1 } 66%, 100% { opacity: 0 } }
+        @keyframes after { 0%, 65.99% { opacity: 0 } 66%, 100% { opacity: 1 } }
+
+        /* hold the frame where "ngx" is typed */
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-delay: -7s; animation-play-state: paused }
+        }
+    </style>
+
+    <rect class="window" x="0.5" y="0.5" width="375" height="375" rx="10"/>
+    <path class="toolbar" d="M1 44V10.5A9.5 9.5 0 0 1 10.5 1H365.5A9.5 9.5 0 0 1 375 10.5V44Z"/>
+    <path class="line" d="M1 44.5H375"/>
+    <circle class="dot" cx="22" cy="22" r="6"/>
+    <circle class="dot" cx="42" cy="22" r="6"/>
+    <circle class="dot" cx="62" cy="22" r="6"/>
+    <rect class="address" x="88" y="9" width="272" height="26" rx="6"/>
+
+    <g class="before">
+        <text class="url" x="100" y="26.5">localhost/</text>
+        <text class="dir other" x="48" y="96.0" textLength="76.8">auctions</text>
+        <g class="bubbles"><text class="dir bubbles-focus" x="48" y="123.2" textLength="67.2">bubbles</text><rect class="mark b1" x="48.0" y="126.2" width="9.6" height="2"/><rect class="mark b2" x="57.6" y="126.2" width="9.6" height="2"/><rect class="mark b3" x="67.2" y="126.2" width="9.6" height="2"/></g>
+        <g class="bubcat"><text class="dir" x="48" y="150.4" textLength="57.6"><tspan class="c1">b</tspan><tspan class="c2">u</tspan><tspan class="c3">b</tspan><tspan class="c4">cat</tspan></text><rect class="mark m1" x="48.0" y="153.4" width="9.6" height="2"/><rect class="mark m2" x="57.6" y="153.4" width="9.6" height="2"/><rect class="mark m3" x="67.2" y="153.4" width="9.6" height="2"/><rect class="mark m4" x="76.8" y="153.4" width="9.6" height="2"/></g>
+        <text class="dir other" x="48" y="177.6" textLength="76.8">keychain</text>
+        <g class="ngx"><text class="dir ngx-focus" x="48" y="204.8" textLength="144.0">ngx-superbindex</text><rect class="mark n1" x="48.0" y="207.8" width="9.6" height="2"/><rect class="mark n2" x="57.6" y="207.8" width="9.6" height="2"/><rect class="mark n3" x="67.2" y="207.8" width="9.6" height="2"/></g>
+        <text class="dir other" x="48" y="232.0" textLength="96.0">storyframe</text>
+        <text class="file other" x="48" y="275.2" textLength="153.6">HelloWorld.swift</text>
+        <text class="file other" x="48" y="302.4" textLength="57.6">circle</text>
+        <text class="file other" x="48" y="329.6" textLength="86.4">grid.html</text>
+    </g>
+
+    <g class="after" opacity="0">
+        <text class="url" x="100" y="26.5">localhost/ngx-superbindex/</text>
+        <text class="dir" x="48" y="96.0" textLength="57.6">client</text>
+        <text class="dir" x="48" y="123.2" textLength="57.6">public</text>
+        <text class="dir" x="48" y="150.4" textLength="48.0">tasks</text>
+        <text class="dir" x="48" y="177.6" textLength="48.0">tests</text>
+        <text class="file" x="48" y="220.8" textLength="144.0">CONTRIBUTING.md</text>
+        <text class="file" x="48" y="248.0" textLength="96.0">LICENSE.md</text>
+        <text class="file" x="48" y="275.2" textLength="76.8">Makefile</text>
+        <text class="file" x="48" y="302.4" textLength="86.4">README.md</text>
+        <text class="file" x="48" y="329.6" textLength="115.2">package.json</text>
+    </g>
+
+    <g>
+        <g class="key k1"><rect x="200" y="318" width="32" height="32" rx="6"/><text x="216" y="339">b</text></g>
+        <g class="key k2"><rect x="240" y="318" width="32" height="32" rx="6"/><text x="256" y="339">u</text></g>
+        <g class="key k3"><rect x="280" y="318" width="32" height="32" rx="6"/><text x="296" y="339">b</text></g>
+        <g class="key k4"><rect x="320" y="318" width="32" height="32" rx="6"/><text x="336" y="339">c</text></g>
+        <g class="key k5"><rect x="304" y="318" width="48" height="32" rx="6"/><text x="328" y="339">esc</text></g>
+        <g class="key k6"><rect x="200" y="318" width="32" height="32" rx="6"/><text x="216" y="339">n</text></g>
+        <g class="key k7"><rect x="240" y="318" width="32" height="32" rx="6"/><text x="256" y="339">g</text></g>
+        <g class="key k8"><rect x="280" y="318" width="32" height="32" rx="6"/><text x="296" y="339">x</text></g>
+        <g class="key k9"><rect x="320" y="318" width="32" height="32" rx="6"/><path d="M342 328V336H330M334 332L330 336L334 340"/></g>
+    </g>
+</svg>
