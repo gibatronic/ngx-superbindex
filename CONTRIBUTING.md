@@ -4,6 +4,7 @@
 
 * A `darwin` or `linux` operating system
 * Node.js `v14+` with npm `v6+`
+* `xsltproc` to run the tests, it already comes with macOS
 
 ## Structure
 

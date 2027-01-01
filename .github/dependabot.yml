@@ -22,8 +22,6 @@ updates:
       timezone: "Europe/Amsterdam"
     cooldown:
       default-days: 7
-    ignore:
-      - dependency-name: "puppeteer" # newer versions are bundled with Chrome 145, which no longer supports XSLT needed for tests
     groups:
       npm-dependencies:
         patterns:

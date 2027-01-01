@@ -14,4 +14,5 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
+      - run: sudo apt-get update && sudo apt-get install --yes xsltproc
       - run: make ci
