@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="376" viewBox="0 0 640 376" role="img" aria-label="Typing filters the directory listing, and enter opens the match">
+<svg xmlns="http://www.w3.org/2000/svg" width="332" height="376" viewBox="0 0 332 376" role="img" aria-label="Typing filters the directory listing, and enter opens the match">
     <!-- demo-light.svg and demo-dark.svg differ only in these colors -->
     <style>
         :root {
@@ -24,6 +24,7 @@
         .file { fill: var(--file) }
         .mark { fill: var(--highlight) }
         .key rect { fill: var(--toolbar); stroke: var(--border) }
+        .key path { fill: none; stroke: var(--file); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
         .key text { fill: var(--file); font-size: 14px; text-anchor: middle }
 
         /* one 12s loop: type "bubc", press esc, type "ngx", press enter */
@@ -98,13 +99,13 @@
         }
     </style>
 
-    <rect class="window" x="0.5" y="0.5" width="639" height="375" rx="10"/>
-    <path class="toolbar" d="M1 44V10.5A9.5 9.5 0 0 1 10.5 1H629.5A9.5 9.5 0 0 1 639 10.5V44Z"/>
-    <path class="line" d="M1 44.5H639"/>
+    <rect class="window" x="0.5" y="0.5" width="331" height="375" rx="10"/>
+    <path class="toolbar" d="M1 44V10.5A9.5 9.5 0 0 1 10.5 1H321.5A9.5 9.5 0 0 1 331 10.5V44Z"/>
+    <path class="line" d="M1 44.5H331"/>
     <circle class="dot" cx="22" cy="22" r="6"/>
     <circle class="dot" cx="42" cy="22" r="6"/>
     <circle class="dot" cx="62" cy="22" r="6"/>
-    <rect class="address" x="88" y="9" width="536" height="26" rx="6"/>
+    <rect class="address" x="88" y="9" width="228" height="26" rx="6"/>
 
     <g class="before">
         <text class="url" x="100" y="26.5">localhost/</text>
@@ -133,14 +134,14 @@
     </g>
 
     <g>
-        <g class="key k1"><rect x="448" y="318" width="32" height="32" rx="6"/><text x="464" y="339">b</text></g>
-        <g class="key k2"><rect x="488" y="318" width="32" height="32" rx="6"/><text x="504" y="339">u</text></g>
-        <g class="key k3"><rect x="528" y="318" width="32" height="32" rx="6"/><text x="544" y="339">b</text></g>
-        <g class="key k4"><rect x="568" y="318" width="32" height="32" rx="6"/><text x="584" y="339">c</text></g>
-        <g class="key k5"><rect x="552" y="318" width="48" height="32" rx="6"/><text x="576" y="339">esc</text></g>
-        <g class="key k6"><rect x="408" y="318" width="32" height="32" rx="6"/><text x="424" y="339">n</text></g>
-        <g class="key k7"><rect x="448" y="318" width="32" height="32" rx="6"/><text x="464" y="339">g</text></g>
-        <g class="key k8"><rect x="488" y="318" width="32" height="32" rx="6"/><text x="504" y="339">x</text></g>
-        <g class="key k9"><rect x="528" y="318" width="72" height="32" rx="6"/><text x="564" y="339">enter</text></g>
+        <g class="key k1"><rect x="156" y="318" width="32" height="32" rx="6"/><text x="172" y="339">b</text></g>
+        <g class="key k2"><rect x="196" y="318" width="32" height="32" rx="6"/><text x="212" y="339">u</text></g>
+        <g class="key k3"><rect x="236" y="318" width="32" height="32" rx="6"/><text x="252" y="339">b</text></g>
+        <g class="key k4"><rect x="276" y="318" width="32" height="32" rx="6"/><text x="292" y="339">c</text></g>
+        <g class="key k5"><rect x="260" y="318" width="48" height="32" rx="6"/><text x="284" y="339">esc</text></g>
+        <g class="key k6"><rect x="156" y="318" width="32" height="32" rx="6"/><text x="172" y="339">n</text></g>
+        <g class="key k7"><rect x="196" y="318" width="32" height="32" rx="6"/><text x="212" y="339">g</text></g>
+        <g class="key k8"><rect x="236" y="318" width="32" height="32" rx="6"/><text x="252" y="339">x</text></g>
+        <g class="key k9"><rect x="276" y="318" width="32" height="32" rx="6"/><path d="M298 328V336H286M290 332L286 336L290 340"/></g>
     </g>
 </svg>
