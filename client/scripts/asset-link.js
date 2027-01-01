@@ -13,9 +13,13 @@ export default class AssetLink extends CustomElement(HTMLAnchorElement) {
         this.highlighted = highlightedGraphemes !== '' && regExp.test(this.name)
 
         if (this.highlighted) {
-            const template = '<mark class="asset-mark">$1</mark>'
+            const [match] = this.name.match(regExp)
+            const mark = document.createElement('mark')
 
-            this.innerHTML = this.name.replace(regExp, template)
+            mark.className = 'asset-mark'
+            mark.textContent = match
+
+            this.replaceChildren(mark, this.name.slice(match.length))
         } else {
             this.textContent = this.name
         }

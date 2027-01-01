@@ -73,6 +73,19 @@ describe('ngx-superbindex', () => {
         })
     })
 
+    describe('name with HTML', () => {
+        it('<', async () => {
+            await page.keyboard.press('<');
+            const expectedList = getExpectedList()
+            const resultList = await getResultList(page)
+            expectedList[6].highlighted = true
+            expect(resultList).withContext('after pressing <').toEqual(expectedList)
+
+            const mark = await page.$eval('.asset-mark', (element) => element.textContent)
+            expect(mark).withContext('highlighted text').toBe('<')
+        })
+    })
+
     describe('tab focus', () => {
         it('p, e, escape', async () => {
             const expectedList = getExpectedList()
