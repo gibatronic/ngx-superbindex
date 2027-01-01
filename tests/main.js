@@ -71,6 +71,17 @@ describe('ngx-superbindex', () => {
             const resultList = await getResultList(page)
             expect(resultList).withContext('after pressing .').toEqual(expectedList)
         })
+
+        for (const modifier of ['Control', 'Meta']) {
+            it(`${modifier} + p`, async () => {
+                await page.keyboard.down(modifier)
+                await page.keyboard.down('p')
+                await page.keyboard.up(modifier)
+                await page.keyboard.up('p')
+                const resultList = await getResultList(page)
+                expect(resultList).toEqual(getExpectedList())
+            })
+        }
     })
 
     describe('name with HTML', () => {

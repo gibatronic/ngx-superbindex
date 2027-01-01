@@ -40,10 +40,14 @@ export default class AssetList extends CustomElement(HTMLOListElement) {
     }
 
     mount() {
-        document.body.addEventListener('keyup', this.keystroke)
+        document.body.addEventListener('keydown', this.keystroke)
     }
 
-    keystroke({ key }) {
+    keystroke({ ctrlKey, key, metaKey, repeat }) {
+        if (ctrlKey || metaKey || repeat) {
+            return
+        }
+
         if (key === 'Escape') {
             this.highlight('')
 
