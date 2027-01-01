@@ -23,7 +23,7 @@ Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.htm
 
 * Debian and Ubuntu
   ```bash
-  sudo apt install nginx libnginx-mod-http-xslt-filter
+  apt install nginx libnginx-mod-http-xslt-filter
   ```
 
 * Alpine
@@ -46,7 +46,7 @@ Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.htm
 
 1. Download [`superbindex.xslt`](https://github.com/gibatronic/ngx-superbindex/releases/latest/download/superbindex.xslt) next to your `nginx.conf`, which is usually in `/etc/nginx`, or `$(brew --prefix)/etc/nginx` with Homebrew:
    ```bash
-   sudo curl -fLo /etc/nginx/superbindex.xslt https://github.com/gibatronic/ngx-superbindex/releases/latest/download/superbindex.xslt
+   curl -fLo /etc/nginx/superbindex.xslt https://github.com/gibatronic/ngx-superbindex/releases/latest/download/superbindex.xslt
    ```
 
 2. Add the following lines to your `nginx.conf` location, with the absolute path to the file:
@@ -59,7 +59,7 @@ Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.htm
    }
    ```
 
-3. Check the configuration and reload nginx with `sudo nginx -t && sudo nginx -s reload` and *voilà*!
+3. Check the configuration and reload nginx with `nginx -t && nginx -s reload` and *voilà*!
 
 If nginx complains about an `unknown directive "xslt_stylesheet"`, the xslt module is either not installed or not loaded, see the [requirements](#requirements).
 
