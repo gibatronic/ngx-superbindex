@@ -2,10 +2,12 @@
 
 Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.html), but superb!
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.svg">
-  <img alt="Typing filters the directory listing, and enter opens the match" src="docs/demo-light.svg" width="332">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.svg">
+    <img alt="Typing filters the directory listing, and enter opens the match" src="docs/demo-light.svg" width="332">
+  </picture>
+</p>
 
 * Single, standalone file
 * Automatic light-dark theme
