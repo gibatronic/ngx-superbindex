@@ -29,15 +29,7 @@ script() {
 }
 
 style() {
-	local options=()
-	local output=$(mktemp)
-
-	if ! development_environment; then
-		options+=('--style=compressed')
-	fi
-
-	npx sass "${options[@]}" 'client/styles/main.scss' > "$output" || return
-	replace '{{style}}' "$output"
+	replace '{{style}}' 'client/styles/main.css'
 }
 
 version() {
