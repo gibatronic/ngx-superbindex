@@ -11,8 +11,7 @@ Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.htm
 * Automatic light-dark theme
 * Colors by [base16](https://github.com/tinted-theming/home)
 * Monospaced type
-* Minimal UI
-* Search as you type
+* Keyboard first: type to search, `enter` to open, `esc` to clear
 * Easily override colors through parameters
 * Works in every modern browser and gracefully degrades in Safari
 
