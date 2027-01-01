@@ -60,6 +60,14 @@ You may also point the `xslt_stylesheet` directive to `public/superbindex.xslt` 
 make watch
 ```
 
+## Test
+
+Tests run against the built file, so build first:
+
+```bash
+make build test
+```
+
 ## Code style
 
 * Styles: [BEM](https://en.bem.info/methodology/)
