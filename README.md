@@ -1,8 +1,13 @@
 # ngx-superbindex
 
-<img align="right" hspace="16" vspace="16" src="https://i.giphy.com/media/zMrfG2vm1JXscCI7Ka/source.gif" width="267" height="572">
-
 Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.html), but superb!
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.svg">
+    <img alt="Typing filters the directory listing, and enter opens the match" src="docs/demo-light.svg" width="640">
+  </picture>
+</p>
 
 * Single, standalone file
 * Automatic light-dark theme
