@@ -7,7 +7,8 @@ export default class AssetLink extends CustomElement(HTMLAnchorElement) {
     highlighted = false
 
     highlight(highlightedGraphemes) {
-        const regExp = new RegExp(`^(${highlightedGraphemes})`, 'iu')
+        const escapedGraphemes = highlightedGraphemes.replace(/[\\^$.*+?()[\]{}|/]/g, '\\$&')
+        const regExp = new RegExp(`^(${escapedGraphemes})`, 'iu')
 
         this.highlighted = highlightedGraphemes !== '' && regExp.test(this.name)
 
