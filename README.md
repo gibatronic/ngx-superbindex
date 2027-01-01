@@ -1,13 +1,11 @@
 # ngx-superbindex
 
-Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.html), but superb!
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.04d16517.svg">
+  <img align="right" alt="Typing filters the directory listing, and enter opens the match" src="docs/demo-light.506b1f61.svg" width="376">
+</picture>
 
-<p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.04d16517.svg">
-    <img alt="Typing filters the directory listing, and enter opens the match" src="docs/demo-light.506b1f61.svg" width="376">
-  </picture>
-</p>
+Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.html), but superb!
 
 * Single, standalone file
 * Automatic light-dark theme
@@ -17,6 +15,8 @@ Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.htm
 * Search as you type
 * Easily override colors through parameters
 * Works in every modern browser and gracefully degrades in Internet Explorer and Safari
+
+<br clear="right">
 
 ## Requirements
 
