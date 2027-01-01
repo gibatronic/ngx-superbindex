@@ -3,8 +3,9 @@
 ## Requirements
 
 * A `darwin` or `linux` operating system
-* Node.js `v14+` with npm `v6+`
+* Node.js and npm, at the versions set in [`package.json`](package.json)
 * `xsltproc` to run the tests, it already comes with macOS
+* `nginx` to use `make watch`, see the [README](README.md#requirements)
 
 ## Structure
 
@@ -12,8 +13,9 @@
 .
 ├── client .......... source folder
 │   ├── scripts ..... JS files
-│   ├── styles ...... SASS files
+│   ├── styles ...... SCSS files
 │   └── templates ... XSLT files
+├── docs ............ README demo files
 ├── public .......... distribution folder
 ├── tasks ........... project tasks
 └── tests ........... test scripts
@@ -43,7 +45,7 @@ To manually build the project, run:
 make build
 ```
 
-You may also point the `xslt_stylesheet` directive to `public/main.xslt` and automatically build and reload nginx with:
+You may also point the `xslt_stylesheet` directive to `public/superbindex.xslt` and automatically build and reload nginx with:
 
 ```bash
 make watch
@@ -51,5 +53,4 @@ make watch
 
 ## Code style
 
-* Scripts: [JSHint](http://jshint.com/)
-* Styles: [BEM](http://getbem.com/)
+* Styles: [BEM](https://en.bem.info/methodology/)

@@ -9,18 +9,18 @@ Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.htm
 
 * Single, standalone file
 * Automatic light-dark theme
-* Colors by [base16](http://chriskempson.com/projects/base16/)
+* Colors by [base16](https://github.com/tinted-theming/home)
 * Monospaced type
 * Minimal UI
 * Search as you type
 * Easily override colors through parameters
-* Works in every modern browser and gracefully degrades in Internet Explorer and Safari
+* Works in every modern browser and gracefully degrades in Safari
 
 <br clear="right">
 
 ## Requirements
 
-[nginx](http://nginx.org/) with the [xslt](http://nginx.org/en/docs/http/ngx_http_xslt_module.html) module. On Mac with [Homebrew](http://brew.sh/) it's as easy as:
+[nginx](http://nginx.org/) with the [xslt](http://nginx.org/en/docs/http/ngx_http_xslt_module.html) module. On Mac with [Homebrew](https://brew.sh/) it's as easy as:
 
 ```bash
 brew tap denji/nginx
@@ -56,4 +56,4 @@ location / {
 }
 ```
 
-Browse other themes here: [base16 scheme repositories](https://github.com/chriskempson/base16#scheme-repositories)
+Browse other themes here: [base16 schemes](https://github.com/tinted-theming/schemes)

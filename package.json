@@ -5,14 +5,13 @@
         "chokidar-cli": "^3.0.0",
         "jasmine": "^7.1.0",
         "make-help": "1.0.2",
-        "mustache": "^4.2.0",
         "puppeteer": "^26.3.0",
         "rollup": "^5.2.1",
         "sass": "^2.3.0",
         "terser": "^5.51.4"
     },
     "engines": {
-        "node": "^24",
+        "node": "^26",
         "npm": "^11"
     },
     "private": true
