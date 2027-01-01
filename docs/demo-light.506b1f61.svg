@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="376" height="376" viewBox="0 0 376 376" role="img" aria-label="Typing filters the directory listing, and enter opens the match">
-    <!-- demo-light.svg and demo-dark.svg differ only in these colors -->
+    <!-- the light and dark files differ only in these colors; the hash in the file name avoids stale caches, rename on change -->
     <style>
         :root {
-            --background: #2D2D2D;
-            --file: #F2F0EC;
-            --directory: #6699CC;
-            --highlight: #CC99CC;
-            --toolbar: #383838;
-            --border: #4A4A4A;
-            --muted: #A8A6A2;
+            --background: #FFFFFF;
+            --file: #202020;
+            --directory: #3777E6;
+            --highlight: #AD00A1;
+            --toolbar: #F3F3F3;
+            --border: #D0D0D0;
+            --muted: #6A6A6A;
         }
     </style>
     <style>

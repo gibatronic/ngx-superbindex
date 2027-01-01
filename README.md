@@ -4,8 +4,8 @@ Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.htm
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.svg">
-    <img alt="Typing filters the directory listing, and enter opens the match" src="docs/demo-light.svg" width="376">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/demo-dark.04d16517.svg">
+    <img alt="Typing filters the directory listing, and enter opens the match" src="docs/demo-light.506b1f61.svg" width="376">
   </picture>
 </p>
 
