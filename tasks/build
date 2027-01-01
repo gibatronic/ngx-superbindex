@@ -17,14 +17,12 @@ replace() {
 script() {
 	local output=$(mktemp)
 
-	npx rollup --input client/scripts/main.js --preferConst --silent > "$output"
-	[ "$?" != '0' ] && return "$?"
+	npx rollup --input client/scripts/main.js --preferConst --silent > "$output" || return
 
 	if ! development_environment; then
 		local buffer=$(mktemp)
 
-		npx terser --keep-classnames --keep-fnames < "$output" > "$buffer"
-		[ "$?" != '0' ] && return "$?"
+		npx terser --keep-classnames --keep-fnames < "$output" > "$buffer" || return
 		mv "$buffer" "$output"
 	fi
 
@@ -39,16 +37,14 @@ style() {
 		options+=('--style=compressed')
 	fi
 
-	npx sass "${options[@]}" 'client/styles/main.scss' > "$output"
-	[ "$?" != '0' ] && return "$?"
+	npx sass "${options[@]}" 'client/styles/main.scss' > "$output" || return
 	replace '{{style}}' "$output"
 }
 
 version() {
 	local output=$(mktemp)
 
-	node -e 'require("./package").version' -p > "$output"
-	[ "$?" != '0' ] && return "$?"
+	node -e 'require("./package").version' -p > "$output" || return
 	replace '{{version}}' "$output"
 }
 
@@ -56,7 +52,10 @@ main() {
 	local input='client/templates/main.xslt'
 	local output='public/superbindex.xslt'
 
-	script < "$input" | style | version > "$output"
+	local buffer=$(mktemp)
+
+	script < "$input" | style | version > "$buffer" || return
+	cat "$buffer" > "$output"
 }
 
 . "$(dirname $0)/run.sh"
