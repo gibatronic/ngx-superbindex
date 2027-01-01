@@ -56,6 +56,21 @@ describe('ngx-superbindex', () => {
             const resultListB = await getResultList(page)
             expect(resultListB).withContext('after pressing x').toEqual(expectedListB)
         })
+
+        it('(, s, e, d', async () => {
+            await page.keyboard.type('(sed');
+            const expectedList = getExpectedList()
+            const resultList = await getResultList(page)
+            expectedList[3].highlighted = true
+            expect(resultList).withContext('after typing (sed').toEqual(expectedList)
+        })
+
+        it('.', async () => {
+            await page.keyboard.press('.');
+            const expectedList = getExpectedList()
+            const resultList = await getResultList(page)
+            expect(resultList).withContext('after pressing .').toEqual(expectedList)
+        })
     })
 
     describe('tab focus', () => {
