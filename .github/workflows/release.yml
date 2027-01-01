@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+env:
+  ENVIRONMENT: production
+
+jobs:
+  Release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag matches the package version
+        run: test "$GITHUB_REF_NAME" = "v$(jq --raw-output .version package.json)"
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json
+      - run: sudo apt-get update && sudo apt-get install --yes xsltproc
+      - run: make ci
+      - run: gh release create "$GITHUB_REF_NAME" public/superbindex.xslt --generate-notes --latest --title "$GITHUB_REF_NAME" --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}

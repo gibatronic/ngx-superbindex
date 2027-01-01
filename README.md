@@ -19,40 +19,59 @@ Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.htm
 
 ## Requirements
 
-[nginx](http://nginx.org/) with the [xslt](http://nginx.org/en/docs/http/ngx_http_xslt_module.html) module. On Mac with [Homebrew](https://brew.sh/) it's as easy as:
+[nginx](http://nginx.org/) with the [xslt](http://nginx.org/en/docs/http/ngx_http_xslt_module.html) module:
 
-```bash
-brew tap denji/nginx
-brew install nginx-full --with-xslt
-```
+* Debian and Ubuntu
+  ```bash
+  sudo apt install nginx libnginx-mod-http-xslt-filter
+  ```
+
+* Alpine
+  ```bash
+  apk add nginx nginx-mod-http-xslt-filter
+  ```
+
+* Mac with [Homebrew](https://brew.sh/)
+  ```bash
+  brew tap denji/nginx
+  brew install nginx-full --with-xslt
+  ```
+
+* Docker, the [official image](https://hub.docker.com/_/nginx) includes the module, except for the `slim` variants. Load it at the top of your `nginx.conf`:
+  ```nginx
+  load_module modules/ngx_http_xslt_filter_module.so;
+  ```
 
 ## Usage
 
-1. Download [`superbindex.xslt`](https://github.com/gibatronic/ngx-superbindex/releases/latest) into your root directory.
+1. Download [`superbindex.xslt`](https://github.com/gibatronic/ngx-superbindex/releases/latest/download/superbindex.xslt) next to your `nginx.conf`, which is usually in `/etc/nginx`, or `$(brew --prefix)/etc/nginx` with Homebrew:
+   ```bash
+   sudo curl -fLo /etc/nginx/superbindex.xslt https://github.com/gibatronic/ngx-superbindex/releases/latest/download/superbindex.xslt
+   ```
 
-2. Add the following lines to your `nginx.conf` location:
+2. Add the following lines to your `nginx.conf` location, with the absolute path to the file:
    ```nginx
    location / {
        autoindex on;
        autoindex_format xml;
 
-       xslt_stylesheet /path/to/root/directory/superbindex.xslt;
+       xslt_stylesheet /etc/nginx/superbindex.xslt;
    }
    ```
 
-3. Restart nginx with `nginx -s reload` and *voilà*!
+3. Check the configuration and reload nginx with `sudo nginx -t && sudo nginx -s reload` and *voilà*!
+
+If nginx complains about an `unknown directive "xslt_stylesheet"`, the xslt module is either not installed or not loaded, see the [requirements](#requirements).
 
 ## Color theme
 
-A different color theme may be used by adding the following parameters:
+A different color theme may be used by adding any of the following parameters to the same location:
 
 ```nginx
-location / {
-    xslt_string_param color-base00 '#002635';
-    xslt_string_param color-base07 '#fafaf8';
-    xslt_string_param color-base0D '#5dd7b9';
-    xslt_string_param color-base0E '#9a70a4';
-}
+xslt_string_param color-base00 '#002635'; # background
+xslt_string_param color-base07 '#fafaf8'; # files
+xslt_string_param color-base0D '#5dd7b9'; # directories
+xslt_string_param color-base0E '#9a70a4'; # highlight and hover
 ```
 
 Browse other themes here: [base16 schemes](https://github.com/tinted-theming/schemes)

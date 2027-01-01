@@ -68,6 +68,10 @@ Tests run against the built file, so build first:
 make build test
 ```
 
+## Release
+
+Once the new version in `package.json` is on `main`, push a matching tag, like `v1.2.3`. The [release workflow](.github/workflows/release.yml) then builds, tests and publishes `superbindex.xslt` as the latest release.
+
 ## Code style
 
 * Styles: [BEM](https://en.bem.info/methodology/)
