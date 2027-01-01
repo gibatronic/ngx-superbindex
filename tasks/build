@@ -5,7 +5,13 @@ development_environment() {
 }
 
 replace() {
-	WHAT=$1 WITH=$(cat "$2") ruby -p -e 'gsub(ENV["WHAT"], ENV["WITH"])'
+	node -e '
+		const { readFileSync } = require("fs")
+		const [what, file] = process.argv.slice(1)
+		const content = readFileSync(file, "utf8").replace(/\n+$/, "")
+
+		process.stdout.write(readFileSync(0, "utf8").replaceAll(what, () => content))
+	' "$1" "$2"
 }
 
 script() {

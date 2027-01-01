@@ -4,7 +4,6 @@
 
 * A `darwin` or `linux` operating system
 * Node.js and npm, at the versions set in [`package.json`](package.json)
-* `ruby` to build, it already comes with macOS
 * `xsltproc` to run the tests, it already comes with macOS
 * `nginx` to use `make watch`, see the [README](README.md#requirements)
 
