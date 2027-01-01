@@ -13,7 +13,7 @@ Like [ngx-autoindex](http://nginx.org/en/docs/http/ngx_http_autoindex_module.htm
 * Monospaced type
 * Keyboard first: type to search, `enter` to open, `esc` to clear
 * Easily override colors through parameters
-* Works in every modern browser, except for type to search in Safari
+* Works in every modern browser
 
 <br clear="right">
 

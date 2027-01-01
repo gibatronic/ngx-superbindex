@@ -55,15 +55,15 @@
                 </xsl:if>
             </head>
             <body>
-                <ol aria-label="asset list" is="asset-list" class="asset-list">
+                <ol aria-label="asset list" class="asset-list">
                     <xsl:for-each select="list/*">
-                        <li is="asset-item">
+                        <li>
                             <xsl:attribute name="class">
                                 <xsl:text>asset-item asset-item--</xsl:text>
                                 <xsl:value-of select="name()" />
                             </xsl:attribute>
 
-                            <a is="asset-link">
+                            <a>
                                 <xsl:attribute name="aria-label">
                                     <xsl:value-of select="name()" />
                                     <xsl:text> </xsl:text>
