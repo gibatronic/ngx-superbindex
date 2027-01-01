@@ -4,7 +4,7 @@
 
 The goal is to list files and get you to them with the keyboard, nothing else. Before requesting a feature, please consider whether:
 
-* The browser or the operating system already does it
+* The browser or the operating system already provides it
 * It's a personal preference, in which case `superbindex.xslt` is a single file that's easy to make your own
 
 Bug reports are always welcome!
