@@ -1,6 +1,6 @@
 const path = require('path')
 const puppeteer = require('puppeteer')
-const { getActiveElementText, getExpectedList, getResultList } = require('./helper')
+const { getActiveElementText, getExpectedList, getFilteredNames, getResultList } = require('./helper')
 
 let browser = undefined
 let page = undefined
@@ -70,6 +70,24 @@ describe('ngx-superbindex', () => {
             const expectedList = getExpectedList()
             const resultList = await getResultList(page)
             expect(resultList).withContext('after pressing .').toEqual(expectedList)
+        })
+
+        it('filters out the other names', async () => {
+            await page.keyboard.press('p');
+            const otherNames = getExpectedList()
+                .map(({ name }) => name)
+                .filter((name) => !name.startsWith('p'))
+            expect(await getFilteredNames(page)).withContext('after pressing p').toEqual(otherNames)
+
+            await page.keyboard.press('Escape');
+            expect(await getFilteredNames(page)).withContext('after pressing escape').toEqual([])
+        })
+
+        it('ignores case', async () => {
+            await page.keyboard.type('SED');
+            const expectedList = getExpectedList()
+            expectedList[3].highlighted = true
+            expect(await getResultList(page)).toEqual(expectedList)
         })
 
         for (const modifier of ['Control', 'Meta']) {

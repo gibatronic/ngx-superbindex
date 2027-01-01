@@ -48,19 +48,18 @@ exports.getExpectedList = () => {
     }]
 }
 
+exports.getFilteredNames = (page) => {
+    return page.$$eval('.asset-item--filtered[aria-hidden="true"]', (items) => {
+        return items.map((item) => item.textContent)
+    })
+}
+
 exports.getResultList = (page) => {
-    return page.evaluate(() => {
-        const assetList = document.body.querySelector('[is="asset-list"]')
-        const list = [ ]
-
-        for (const assetItem of assetList.children) {
-            list.push({
-                highlighted: assetItem.link.highlighted,
-                name: assetItem.link.textContent,
-                type: assetItem.link.type
-            })
-        }
-
-        return list
+    return page.$$eval('.asset-item', (items) => {
+        return items.map((item) => ({
+            highlighted: item.querySelector('.asset-mark') !== null,
+            name: item.textContent,
+            type: item.classList.contains('asset-item--directory') ? 'directory' : 'file'
+        }))
     })
 }
