@@ -35,6 +35,11 @@ exports.getExpectedList = () => {
         highlighted: false,
         name: 'pellentesque',
         type: 'file'
+    }, {
+        // 6
+        highlighted: false,
+        name: '<i>amet</i>',
+        type: 'file'
     }]
 }
 
